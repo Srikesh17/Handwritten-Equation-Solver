@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Equation Solver</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+                <button class="sidebar-toggle mobile-only" id="sidebarToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                <div class="chat-history-section">
+                    <h3 class="section-title">Recent</h3>
+                    <div id="recentChats"></div>
+                </div>
+                <div class="chat-history-section">
+                    <h3 class="section-title">Older</h3>
+                    <div id="olderChats"></div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="settings-btn" id="clearHistoryBtn">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear History</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="app-header">
+                <button class="sidebar-toggle desktop-hidden" id="sidebarToggleMobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="app-title">
+                    <i class="fas fa-calculator"></i>
+                    Equation Solver
+                </h1>
+                <div class="header-actions">
+                    <button class="icon-btn" id="exportBtn" title="Export Solution">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h2>Handwritten Equation Solver</h2>
+                        <p>Upload an image of a handwritten equation to get step-by-step solutions</p>
+                        <div class="feature-cards">
+                            <div class="feature-card">
+                                <i class="fas fa-image"></i>
+                                <h3>Image Recognition</h3>
+                                <p>Upload handwritten equations</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-calculator"></i>
+                                <h3>Step-by-Step</h3>
+                                <p>Detailed solution explanations</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-history"></i>
+                                <h3>Chat History</h3>
+                                <p>Save and review past solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messages-area" id="messagesArea"></div>
+            </div>
+
+            <div class="input-area">
+                <div class="upload-section" id="uploadSection">
+                    <label for="fileInput" class="upload-btn-label">
+                        <i class="fas fa-image"></i>
+                        <span>Select Image</span>
+                    </label>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="process-btn" id="processBtn">
+                        <i class="fas fa-upload"></i>
+                        Upload & Process
+                    </button>
+                </div>
+
+                <div class="equation-section">
+                    <h3 class="section-label">Recognized Equation:</h3>
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="equationInput" 
+                                class="equation-input" 
+                                placeholder="Equation will appear here..."
+                                autocomplete="off"
+                            />
+                            <button class="clear-btn" id="clearInputBtn" title="Clear">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <button class="send-btn" id="sendBtn" title="Solve Equation">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast hidden" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <div class="context-menu hidden" id="contextMenu">
+        <button class="context-menu-item" data-action="rename">
+            <i class="fas fa-edit"></i>
+            <span>Rename</span>
+        </button>
+        <button class="context-menu-item" data-action="delete">
+            <i class="fas fa-trash"></i>
+            <span>Delete</span>
+        </button>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
